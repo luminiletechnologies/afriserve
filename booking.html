@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Service - ServiceHub Uganda</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>Service<span class="highlight">Hub</span> Uganda</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="services.html">All Services</a>
+                <a href="booking.html" class="active">Book Now</a>
+                <a href="emergency.html" class="emergency-nav">🚨 Emergency</a>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-outline" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+                <i class="fas fa-bars menu-icon" id="menuIcon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Book a Service</h1>
+                <p>Fill in the details below and we'll connect you with a professional</p>
+            </div>
+        </section>
+
+        <section class="booking-form-section">
+            <div class="container">
+                <div class="booking-wrapper">
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label for="serviceType">Select Service <span class="required">*</span></label>
+                            <select id="serviceType" required>
+                                <option value="">-- Select a service --</option>
+                                <optgroup label="Cleaning Services">
+                                    <option value="house cleaning">House Cleaning</option>
+                                    <option value="deep cleaning">Deep Cleaning</option>
+                                    <option value="office cleaning">Office Cleaning</option>
+                                    <option value="carpet cleaning">Carpet Cleaning</option>
+                                </optgroup>
+                                <optgroup label="Repair Services">
+                                    <option value="phone repair">Phone Repair</option>
+                                    <option value="laptop repair">Laptop Repair</option>
+                                    <option value="tv repair">TV Repair</option>
+                                    <option value="fridge repair">Refrigerator Repair</option>
+                                    <option value="plumber">Plumber</option>
+                                    <option value="electrician">Electrician</option>
+                                </optgroup>
+                                <optgroup label="Beauty Services">
+                                    <option value="hair braiding">Hair Braiding</option>
+                                    <option value="makeup">Makeup Artist</option>
+                                    <option value="manicure">Manicure/Pedicure</option>
+                                    <option value="barber">Barber</option>
+                                </optgroup>
+                                <optgroup label="Tutoring Services">
+                                    <option value="math tutor">Math Tutor</option>
+                                    <option value="english tutor">English Tutor</option>
+                                    <option value="science tutor">Science Tutor</option>
+                                    <option value="coding tutor">Coding Tutor</option>
+                                </optgroup>
+                                <optgroup label="Delivery Services">
+                                    <option value="food delivery">Food Delivery</option>
+                                    <option value="grocery delivery">Grocery Delivery</option>
+                                    <option value="pharmacy delivery">Pharmacy Delivery</option>
+                                </optgroup>
+                                <optgroup label="Home Services">
+                                    <option value="ac repair">AC Repair</option>
+                                    <option value="painting">Painting</option>
+                                    <option value="carpentry">Carpentry</option>
+                                    <option value="moving">Moving Services</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Preferred Date <span class="required">*</span></label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Preferred Time <span class="required">*</span></label>
+                                <select id="time" required>
+                                    <option value="">Select time</option>
+                                    <option value="8am-10am">8:00 AM - 10:00 AM</option>
+                                    <option value="10am-12pm">10:00 AM - 12:00 PM</option>
+                                    <option value="12pm-2pm">12:00 PM - 2:00 PM</option>
+                                    <option value="2pm-4pm">2:00 PM - 4:00 PM</option>
+                                    <option value="4pm-6pm">4:00 PM - 6:00 PM</option>
+                                    <option value="6pm-8pm">6:00 PM - 8:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Your Location <span class="required">*</span></label>
+                            <input type="text" id="location" placeholder="e.g., Ntinda, Kampala" required>
+                            <button type="button" class="btn-location" id="getLocationBtn"><i class="fas fa-location-dot"></i> Use My Location</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="details">Service Details</label>
+                            <textarea id="details" rows="3" placeholder="Describe exactly what you need... e.g., 'My iPhone screen is cracked' or '3-bedroom house needs thorough cleaning'"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" placeholder="+256 XXX XXX XXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="optional">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Method <span class="required">*</span></label>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="mobile money" checked>
+                                    <i class="fas fa-mobile-alt"></i> Mobile Money
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="cash on delivery">
+                                    <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="card">
+                                    <i class="fas fa-credit-card"></i> Credit/Debit Card
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-summary" id="priceSummary">
+                            <h3>Price Estimate</h3>
+                            <p>Based on similar services in Kampala</p>
+                            <div class="price">UGX <span id="estimatedPrice">25,000 - 150,000</span></div>
+                            <small>*Final price confirmed after provider assessment</small>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large">Confirm Booking <i class="fas fa-arrow-right"></i></button>
+                    </form>
+
+                    <div class="booking-info">
+                        <div class="info-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>100% Guarantee</h3>
+                            <p>All professionals are vetted and verified</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>24/7 Support</h3>
+                            <p>Call us anytime for assistance</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-undo-alt"></i>
+                            <h3>Satisfaction Guaranteed</h3>
+                            <p>Not happy? We'll make it right</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <i class="fas fa-check-circle"></i>
+            <h2>Booking Confirmed!</h2>
+            <p>We've received your request. A professional will contact you within 30 minutes.</p>
+            <p>Booking Reference: <strong id="bookingRef"></strong></p>
+            <button class="btn-primary" onclick="closeModal()">Done</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <!-- Same footer -->
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

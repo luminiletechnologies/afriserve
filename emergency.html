@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Services - ServiceHub Uganda</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>Service<span class="highlight">Hub</span> Uganda</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="services.html">All Services</a>
+                <a href="booking.html">Book Now</a>
+                <a href="emergency.html" class="emergency-nav active">🚨 Emergency</a>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-outline" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+                <i class="fas fa-bars menu-icon" id="menuIcon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="emergency-hero">
+            <div class="container">
+                <div class="emergency-hero-content">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <h1>Emergency Services</h1>
+                    <p>24/7 Rapid Response • Immediate Assistance</p>
+                    <div class="emergency-disclaimer">
+                        <i class="fas fa-info-circle"></i>
+                        <small>We connect you with emergency service providers. Response times vary by provider.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emergency-grid">
+            <div class="container">
+                <div class="emergency-cards">
+                    <!-- Ambulance -->
+                    <div class="emergency-card ambulance" onclick="callEmergency('ambulance')">
+                        <div class="emergency-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h2>Ambulance</h2>
+                        <p>Medical emergencies, accidents, critical care transport</p>
+                        <div class="emergency-number">🚨 Tap to Call</div>
+                        <div class="emergency-partners">
+                            <small>Partners: The Rescue Team, Medics International</small>
+                        </div>
+                    </div>
+
+                    <!-- Fire -->
+                    <div class="emergency-card fire" onclick="callEmergency('fire')">
+                        <div class="emergency-icon">
+                            <i class="fas fa-fire-extinguisher"></i>
+                        </div>
+                        <h2>Fire Brigade</h2>
+                        <p>House fires, bush fires, industrial fires</p>
+                        <div class="emergency-number">🚨 Tap to Call</div>
+                        <div class="emergency-partners">
+                            <small>KCCA Fire Brigade + Private Units</small>
+                        </div>
+                    </div>
+
+                    <!-- Police -->
+                    <div class="emergency-card police" onclick="callEmergency('police')">
+                        <div class="emergency-icon">
+                            <i class="fas fa-shield-haltered"></i>
+                        </div>
+                        <h2>Police</h2>
+                        <p>Crime reporting, theft, assault, emergency situations</p>
+                        <div class="emergency-number">🚨 Tap to Call</div>
+                        <div class="emergency-partners">
+                            <small>Uganda Police Force - 999</small>
+                        </div>
+                    </div>
+
+                    <!-- Roadside Rescue -->
+                    <div class="emergency-card roadside" onclick="callEmergency('roadside')">
+                        <div class="emergency-icon">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                        <h2>Roadside Rescue</h2>
+                        <p>Breakdowns, flat tires, battery jump, towing</p>
+                        <div class="emergency-number">🚨 Tap to Call</div>
+                        <div class="emergency-partners">
+                            <small>24/7 Towing & Recovery</small>
+                        </div>
+                    </div>
+
+                    <!-- Medical Advice -->
+                    <div class="emergency-card medical" onclick="callEmergency('medical')">
+                        <div class="emergency-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h2>Medical Hotline</h2>
+                        <p>Urgent health questions, poison control, first aid advice</p>
+                        <div class="emergency-number">🚨 Tap to Call</div>
+                        <div class="emergency-partners">
+                            <small>Nurse on call 24/7</small>
+                        </div>
+                    </div>
+
+                    <!-- Rescue -->
+                    <div class="emergency-card rescue" onclick="callEmergency('rescue')">
+                        <div class="emergency-icon">
+                            <i class="fas fa-people-arrows"></i>
+                        </div>
+                        <h2>Search & Rescue</h2>
+                        <p>Missing persons, flood rescue, disaster response</p>
+                        <div class="emergency-number">🚨 Tap to Call</div>
+                        <div class="emergency-partners">
+                            <small>Red Cross + Volunteer Units</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emergency-tips">
+            <div class="container">
+                <h2><i class="fas fa-lightbulb"></i> Emergency Preparedness Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <i class="fas fa-phone"></i>
+                        <h3>Save These Numbers</h3>
+                        <p>Police: 999<br>Ambulance: 112<br>Fire: 112</p>
+                    </div>
+                    <div class="tip">
+                        <i class="fas fa-location-dot"></i>
+                        <h3>Share Your Location</h3>
+                        <p>Always know your current location to share with responders</p>
+                    </div>
+                    <div class="tip">
+                        <i class="fas fa-kit-medical"></i>
+                        <h3>First Aid Kit</h3>
+                        <p>Keep a well-stocked first aid kit at home and in your car</p>
+                    </div>
+                    <div class="tip">
+                        <i class="fas fa-people-group"></i>
+                        <h3>Emergency Contacts</h3>
+                        <p>Share your location and status with family during emergencies</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="emergencyModal" class="modal emergency-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="emergencyModalContent">
+                <!-- Dynamic content loaded via JS -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <!-- Same footer -->
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

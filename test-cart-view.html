@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .cart-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .checkout-btn {
+            background: #20B2AA;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 10px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #20B2AA;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Cart</h1>
+    <div id="cartItems"></div>
+    <div id="cartSummary"></div>
+    <a href="test-cart.html" class="back-link">← Continue Shopping</a>
+
+    <script>
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('test_cart') || '[]');
+            const container = document.getElementById('cartItems');
+            const summary = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>Your cart is empty</h2>
+                        <p>Add some services from the home page</p>
+                        <a href="test-cart.html" style="background: #20B2AA; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 20px;">Browse Services</a>
+                    </div>
+                `;
+                summary.innerHTML = '';
+                return;
+            }
+            
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                const itemTotal = item.price * (item.quantity || 1);
+                total += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            ${item.category}<br>
+                            ${item.price.toLocaleString()} UGX × ${item.quantity || 1}
+                        </div>
+                        <div>
+                            <strong>${itemTotal.toLocaleString()} UGX</strong><br>
+                            <button onclick="removeFromCart(${item.id})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            summary.innerHTML = `
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h3>Order Summary</h3>
+                    <p><strong>Total: ${total.toLocaleString()} UGX</strong></p>
+                    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+                </div>
+            `;
+        }
+        
+        function removeFromCart(id) {
+            let cart = JSON.parse(localStorage.getItem('test_cart') || '[]');
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('test_cart', JSON.stringify(cart));
+            loadCart();
+            updateCartCountInMainPage();
+        }
+        
+        function updateCartCountInMainPage() {
+            // This will update the count if the other tab is open
+            localStorage.setItem('cart_updated', Date.now());
+        }
+        
+        function checkout() {
+            alert('Checkout coming soon! Your cart has ' + JSON.parse(localStorage.getItem('test_cart') || '[]').length + ' items.');
+        }
+        
+        loadCart();
+        
+        // Listen for updates from other tabs
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'test_cart' || e.key === 'cart_updated') {
+                loadCart();
+            }
+        });
+    </script>
+</body>
+</html>
